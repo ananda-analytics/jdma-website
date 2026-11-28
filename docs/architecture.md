@@ -1,6 +1,8 @@
 # Architecture
 
-The site is a Next.js App Router project. `npm run build` writes HTML for every public page. The browser receives that HTML. JavaScript is limited to the masthead, which marks the current page, and the fade on sections below the opening.
+The site is a Next.js App Router project, exported to static HTML. `npm run build` writes every public page into `out/`. Netlify publishes that folder from `main` at [thejdma.netlify.app](https://thejdma.netlify.app/). The source is [ananda-analytics/jdma-website](https://github.com/ananda-analytics/jdma-website).
+
+JavaScript is limited to the masthead, which marks the current page, and the fade on sections below the opening. Wide screens get a row of links. Narrow screens get a separate `details` menu. A closed menu hides its contents, so the desktop links are not placed inside it.
 
 ```text
 content/site.ts  →  page components  →  HTML
@@ -15,7 +17,7 @@ There is no database, no account system, and no CMS. Applications open the Googl
 
 ## Request path
 
-1. A visitor asks for a URL.
-2. The host serves the pre-rendered page.
+1. A visitor asks for a URL on thejdma.netlify.app, or later on thejdma.org.
+2. Netlify serves the pre-rendered file from `out/`.
 3. The masthead highlights the current item.
 4. As a section enters the screen, it fades in, unless the visitor has asked for reduced motion.

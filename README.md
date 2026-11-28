@@ -15,8 +15,10 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ```bash
 npm run build
-npm start
+npx serve out
 ```
+
+`npm start` does not apply. This release is a static export, and `next start` refuses to run one.
 
 ## Edit the site
 
@@ -45,15 +47,13 @@ The visual system is in [`app/globals.css`](app/globals.css).
 - Paper `#F4EFE6`, linen `#E7E0D4`, ink `#1A1714`, leaf `#2C4A3E`, gold `#8C6A3D`. Gold is for rules and frames. Small text stays ink on paper.
 - The black and gold plate is the footer.
 - Sections below the opening fade in on scroll. `prefers-reduced-motion` turns that off.
-- The phone menu is a `details` element, so it works without JavaScript.
+- Wide screens show the page links in the header. Narrow screens use a `details` menu, so it works without JavaScript. The two are separate, because a closed menu hides its contents.
 
-## Deploy a preview
+## Where it is published
 
-`npm run build` writes static files to `out`. [`netlify.toml`](netlify.toml) tells Netlify to publish that folder. No environment variables are required.
+The repository is [ananda-analytics/jdma-website](https://github.com/ananda-analytics/jdma-website). Netlify builds `main` and publishes the preview at [thejdma.netlify.app](https://thejdma.netlify.app/).
 
-1. Push this repository to GitHub.
-2. In Netlify, choose “Import an existing project” and select the repository. The build command and publish directory come from `netlify.toml`.
-3. Netlify assigns a `*.netlify.app` address. Read every page there before any domain change.
+`npm run build` writes static files to `out`. [`netlify.toml`](netlify.toml) tells Netlify to publish that folder. No environment variables are required. A push to `main` starts a new deploy.
 
 Render can host the same build: create a static site, set the build command to `npm run build`, and set the publish directory to `out`.
 

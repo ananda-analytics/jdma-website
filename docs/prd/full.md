@@ -2,7 +2,7 @@
 
 ## Description
 
-Replace the GoDaddy Website Builder site with a public website the academy can keep in a repository. This release is the reading site. The private meeting log is specified so it has a home, and it is not built yet.
+Replace the GoDaddy Website Builder site with a public website the academy can keep in a repository. This release is the reading site, published at [thejdma.netlify.app](https://thejdma.netlify.app/) from [ananda-analytics/jdma-website](https://github.com/ananda-analytics/jdma-website). thejdma.org has not moved. The private meeting log is specified so it has a home, and it is not built yet.
 
 ## Problem
 
@@ -14,14 +14,14 @@ The programme already asks mentors to keep a log of dates, times, deliverables, 
 
 The academy is a real programme. It launched in 2024, it has a board, ministry partners, and a published cohort. The website is how a parent, a mentor, or a ministry reader meets it. The old site makes the programme look less careful than the practice described in its own FAQ.
 
-Owning the site in git is the smaller, prior step. It gives the academy a preview, a content model, and a place to add the log without throwing the public pages away.
+Owning the site in git was the smaller, prior step. It is done. The academy has a preview address, a content model, and a place to add the log without throwing the public pages away. The domain stays on the Website Builder until GoDaddy access and a reading of the preview.
 
 ## Success
 
 - A new visitor can find who the academy serves, the joining sequence, and the correct form.
 - The pages that existed in the October 2026 archive still exist, under clearer names.
 - Facts on the site can be traced to that archive, the academy’s FAQ, or a linked public source such as the Jamaica Information Service.
-- The preview can be deployed without changing thejdma.org.
+- The preview is deployed at thejdma.netlify.app without changing thejdma.org.
 - No account, database, or session note ships in this release.
 
 ## Audience
@@ -50,14 +50,14 @@ Out of this release: accounts, matching, stored session notes, a newsletter back
 
 ## How we will know
 
-Read the preview against the archive before any DNS change. Check both forms, both PDFs, the logbook link, one news note, and the board list. Ask one person who knows the academy whether any published fact is wrong.
+The preview is up. Before any DNS change, read it against the archive. Check both forms, both PDFs, the logbook link, one news note, the board list, and that the header links are visible on a wide screen. Ask one person who knows the academy whether any published fact is wrong.
 
 ## When
 
-1. Preview, now.
-2. Corrections from that reading.
-3. DNS cutover, only after the reading.
-4. Meeting log, as its own release: sign-in, one record per pair, and an explicit rule for guardians and the advisory board.
+1. Preview, shipped 28 November 2026 at thejdma.netlify.app.
+2. Corrections from a reading of that preview.
+3. DNS cutover, about a week later, once the GoDaddy account is available.
+4. Meeting log, as its own release: sign-in, one record per pair, and an explicit rule for guardians and the advisory board. That release also leaves the static export, or hosts the signed-in area separately.
 
 ## Risks
 

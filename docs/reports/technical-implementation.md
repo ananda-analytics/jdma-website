@@ -10,7 +10,9 @@ That matters beyond appearance. Step 9 of the academy’s own plan asks mentors 
 
 ## What I decided
 
-I used Next.js for the project, and I shipped only the public pages. The framework is there so the log can be a signed-in area in the same codebase later. This release has no database and no accounts. Public pages are pre-rendered from files in the repository. The phone menu and a short fade are the interactive pieces. The fade turns off when a visitor has asked for reduced motion.
+I used Next.js for the project, and I shipped only the public pages. The framework is there so the log can be a signed-in area in the same codebase later. This release has no database and no accounts. Public pages are a static export, written to `out/` at build time, because a preview host can serve files without a Node server. The fade turns off when a visitor has asked for reduced motion.
+
+The header is two menus. A wide screen shows the links directly. A narrow screen uses a disclosure. I kept them separate after the first launch: putting the desktop links inside the closed phone menu hides them, because the browser does not show the contents of a menu that has not been opened.
 
 I kept the applications on the Google Forms the academy already publishes, and I copied the onboarding PDFs into the repository so they are not stranded on the old host. News is Markdown. The repeated facts, the board, the path, the sponsors, and the FAQ, live in one typed module, `content/site.ts`.
 
@@ -24,12 +26,14 @@ Seven public pages: home, advisory board, sponsors, news, logbooks, resources, a
 
 The meeting log is a folder of instructions, `reserved/log`, not a route.
 
-`npm run build` produces static pages. I served that build and read it in a browser on a phone-sized viewport and a desktop viewport. Every route and both PDFs returned successfully. The phone menu was painting over the page while closed, because a stylesheet display rule beat the browser’s rule for a closed disclosure. I limited that menu to the open state on small screens and to a row on large screens, then checked again.
+The site is its own Git repository, [ananda-analytics/jdma-website](https://github.com/ananda-analytics/jdma-website). It does not share history with the other project the folder happened to sit inside. Netlify builds `main` and publishes [thejdma.netlify.app](https://thejdma.netlify.app/). That address went up before anyone could log in to GoDaddy, which was the point.
+
+`npm run build` produces the static site. `next start` will not serve it. I read the build in a browser on a phone-sized viewport and a desktop viewport. Every route and both PDFs returned successfully. On the first pass, the phone menu painted over the page while closed, because a stylesheet display rule beat the browser’s rule for a closed disclosure. I limited that menu to the open state. After the Netlify launch, the wide layout still had no links: they were inside that same closed menu, and the Menu button itself was hidden on wide screens. I moved the wide-screen links out of the disclosure and pushed that fix.
 
 ## What I left for later
 
-The private log, on purpose. Domain cutover, until someone who knows the academy has read the preview. A copy pass for any biography or figure the academy wants said differently. The preview host is Netlify, from a static export, so the site can be on a public URL before the GoDaddy login is available. I did not point thejdma.org at this build. The GoDaddy site should stay up until that reading is done. The DNS steps are in the README.
+The private log, on purpose. Building it means leaving the static export, or hosting the signed-in area separately, and agreeing who may read a note about a young person. Domain cutover, until the preview has been read and the GoDaddy account is available, about a week after 28 November 2026. A copy pass for any biography or figure the academy wants said differently. I did not point thejdma.org at this build. The GoDaddy site should stay up until that reading is done. The DNS steps are in the README.
 
 ## How another engineer continues
 
-Install, run `npm run dev`, edit `content/`, and read `docs/` for the architecture and the three decision records: why Next.js with the log deferred, why the words are in the repository, and why the domain waits.
+Install, run `npm run dev`, edit `content/`, and read `docs/` for the architecture and the three decision records: why Next.js with the log deferred, why the words are in the repository, and why the domain waits. A push to `main` updates the Netlify preview.

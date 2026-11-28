@@ -2,7 +2,7 @@
 
 ## Now — the reading site
 
-The preview in this repository. Public pages, the visual system, content in the repo, and links to the forms and files the academy already uses.
+Published. Public pages, the visual system, content in the repo, and links to the forms and files the academy already uses. The address is [thejdma.netlify.app](https://thejdma.netlify.app/). thejdma.org is unchanged.
 
 ## Next — the record
 

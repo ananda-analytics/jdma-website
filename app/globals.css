@@ -143,30 +143,32 @@ a:hover {
   display: grid;
 }
 
+.desktop-nav {
+  display: none;
+}
+
+.desktop-nav a,
 .menu a {
   color: var(--ink);
   text-decoration: none;
   font-size: 0.95rem;
 }
 
+.desktop-nav a[aria-current="page"],
 .menu a[aria-current="page"] {
   color: var(--leaf);
 }
 
 @media (min-width: 860px) {
-  .menu summary {
-    display: none;
+  .desktop-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.9rem 1rem;
   }
 
-  .menu nav,
-  .menu[open] nav {
-    position: static;
-    display: flex;
-    gap: 1rem;
-    min-width: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
+  .menu {
+    display: none;
   }
 }
 
